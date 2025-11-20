@@ -1,0 +1,436 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>any-workspace documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">any-workspace documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content miscellaneous-typealiases">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Miscellaneous</li>
+  <li class="breadcrumb-item">Type aliases</li>
+</ol>
+
+<section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <ul class="index-list">
+                        <li>
+                            <a href="#DtoToFormControls" title="projects/lib-core/src/lib/utils/dto-to-formcontol.type.ts" ><b>DtoToFormControls</b>&nbsp;&nbsp;&nbsp;(projects/.../dto-to-formcontol.type.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#Email" title="projects/lib-core/src/lib/semantics/index.ts" ><b>Email</b>&nbsp;&nbsp;&nbsp;(projects/.../index.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#ImageUrl" title="projects/lib-core/src/lib/semantics/index.ts" ><b>ImageUrl</b>&nbsp;&nbsp;&nbsp;(projects/.../index.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#LongText" title="projects/lib-core/src/lib/semantics/index.ts" ><b>LongText</b>&nbsp;&nbsp;&nbsp;(projects/.../index.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#ProcessResponse" title="projects/lib-core/src/lib/interfaces/process-reponse.interface.ts" ><b>ProcessResponse</b>&nbsp;&nbsp;&nbsp;(projects/.../process-reponse.interface.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#ShortText" title="projects/lib-core/src/lib/semantics/index.ts" ><b>ShortText</b>&nbsp;&nbsp;&nbsp;(projects/.../index.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#UniqueId" title="projects/lib-core/src/lib/semantics/index.ts" ><b>UniqueId</b>&nbsp;&nbsp;&nbsp;(projects/.../index.ts)</a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <h3>projects/lib-core/src/lib/utils/dto-to-formcontol.type.ts</h3>
+    <section data-compodoc="block-typealias">
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="DtoToFormControls"></a>
+                    <span class="name "><b>DtoToFormControls</b><a href="#DtoToFormControls"><span class="icon ion-ios-link"></span></a></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Type utilitaire qui transforme un DTO en objet de FormControls.</p>
+<p>Chaque propriété du DTO devient un FormControl typé avec le type de la propriété.</p>
+</div>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                    <code>    <code>unknown</code>
+</code>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>    <h3>projects/lib-core/src/lib/semantics/index.ts</h3>
+    <section data-compodoc="block-typealias">
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="Email"></a>
+                    <span class="name "><b>Email</b><a href="#Email"><span class="icon ion-ios-link"></span></a></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Adresse email générique valide.</p>
+<p>Représente une adresse au format <code>${utilisateur}@${domaine}.${extension}</code>.
+L&#39;extension est limitée ici à <code>fr</code> ou <code>com</code>.</p>
+<p>⚠️ Les règles de validation complètes des emails (caractères spéciaux, sous-domaines, etc.) 
+doivent être gérées via une validation applicative ou regex, TypeScript ne peut pas tout vérifier.</p>
+<h2>Exemple</h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-ts">const contact: Email = &quot;alice&#64;example.com&quot;;
+const contactFR: Email = &quot;bob&#64;entreprise.fr&quot;;</code></pre></div></div>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                    <code>    <code> &#x60;${string}@${string}.${&#x27;fr&#x27; | &#x27;com&#x27;}&#x60;</code>
+</code>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ImageUrl"></a>
+                    <span class="name "><b>ImageUrl</b><a href="#ImageUrl"><span class="icon ion-ios-link"></span></a></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Chaîne de caractères représentant une URL d&#39;image valide.</p>
+<p>Doit commencer par <code>https://</code> ou <code>http://</code> et se terminer par <code>.png</code> ou <code>.jpg</code>.
+Utilisé pour référencer des images dans l&#39;application.</p>
+<h2>Exemple</h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-ts">const avatar: ImageUrl = &quot;https://example.com/images/avatar.png&quot;;</code></pre></div></div>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                    <code>    <code> &#x60;${&#x27;https://&#x27; | &#x27;http://&#x27;}${string}/${string}.${&#x27;png&#x27; | &#x27;jpg&#x27;}&#x60;</code>
+</code>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="LongText"></a>
+                    <span class="name "><b>LongText</b><a href="#LongText"><span class="icon ion-ios-link"></span></a></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Chaîne de caractères de longueur variable.</p>
+<p>Représente du texte libre dont la taille n&#39;est pas limitée.
+Utilisé pour les descriptions, commentaires, notes, etc.</p>
+<h2>Exemple</h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-ts">const description: LongText = &quot;Ceci est un texte long qui peut contenir plusieurs phrases.&quot;;</code></pre></div></div>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                    <code>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ShortText"></a>
+                    <span class="name "><b>ShortText</b><a href="#ShortText"><span class="icon ion-ios-link"></span></a></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Chaîne de caractères de longueur maximale de 15 caractères.</p>
+<p>Utilisé pour des identifiants courts, des codes, des tags ou des abréviations.
+⚠️ La contrainte de longueur doit être respectée côté validation applicative,
+TypeScript ne peut pas l’imposer à ce niveau.</p>
+<h2>Exemple</h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-ts">const username: ShortText = &quot;Alice123&quot;;</code></pre></div></div>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                    <code>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="UniqueId"></a>
+                    <span class="name "><b>UniqueId</b><a href="#UniqueId"><span class="icon ion-ios-link"></span></a></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Identifiant unique pour un item au sein d&#39;une collection.</p>
+<p>Peut être un <code>number</code> ou une <code>string</code>. Utilisé pour identifier
+de manière univoque les objets côté client ou serveur.</p>
+<h2>Exemple</h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-ts">const userId: UniqueId = 123;
+const productId: UniqueId = &quot;prod-456&quot;;</code></pre></div></div>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                    <code>    <code>number | string</code>
+</code>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>    <h3>projects/lib-core/src/lib/interfaces/process-reponse.interface.ts</h3>
+    <section data-compodoc="block-typealias">
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ProcessResponse"></a>
+                    <span class="name "><b>ProcessResponse</b><a href="#ProcessResponse"><span class="icon ion-ios-link"></span></a></span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Représente la structure normalisée d&#39;une réponse métier renvoyée par l&#39;application.</p>
+<p>Ce type permet d&#39;unifier les retours des appels serveur ou des opérations internes,
+en distinguant explicitement les cas de succès et les cas d&#39;erreur.</p>
+<h2>Cas de succès</h2>
+<ul>
+<li><code>success: true</code></li>
+<li><code>data: T</code> : données attendues (objet métier, valeur primitive, etc.)</li>
+</ul>
+<h2>Cas d&#39;erreur</h2>
+<ul>
+<li><code>success: false</code></li>
+<li><code>error: string</code> : code d&#39;erreur applicatif permettant d&#39;identifier la cause
+(peut être mappé à un <code>ApplicationError</code> ou à un message utilisateur).</li>
+</ul>
+<h2>Exemple d&#39;utilisation</h2>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-ts">function getUser(): Observable&lt;ProcessResponse&lt;User&gt;&gt; { ... }
+
+service.getUser().subscribe(response =&gt; {
+  if (response.success) {
+    console.log(&quot;Utilisateur chargé :&quot;, response.data);
+  } else {
+    console.error(&quot;Erreur :&quot;, response.error);
+  }
+});</code></pre></div></div>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                    <code>    <code>literal type | literal type</code>
+</code>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'miscellaneous-typealiases';
+            var COMPODOC_CURRENT_PAGE_URL = 'typealiases.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

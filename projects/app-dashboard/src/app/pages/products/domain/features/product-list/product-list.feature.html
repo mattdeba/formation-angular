@@ -1,0 +1,13 @@
+<h1>Products List</h1>
+
+@let vm = productService.state;
+
+<h3>{{ vm.notification() }}</h3>
+
+<ul>
+  @for (p of vm.products(); track p.id) {
+    <li> {{ p.title }} 
+      <button (click)="productService.trigger({type:'DELETE', payload:p})">Delete</button>
+    </li>
+  }
+</ul>

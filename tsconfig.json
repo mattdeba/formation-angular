@@ -1,0 +1,81 @@
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "paths": {
+      "lib-core": [
+        "./dist/lib-core"
+      ],
+      "@dev/lib-core": [
+        "./projects/lib-core/src/public-api.ts"
+      ],
+      "lib-ui": [
+        "./dist/lib-ui"
+      ],
+      "@dev/lib-ui": [
+        "./projects/lib-ui/src/public-api.ts"
+      ],
+      "lib-widget": [
+        "./dist/lib-widget"
+      ],
+    },
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve"
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "typeCheckHostBindings": true,
+    "strictTemplates": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./projects/lib-core/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/lib-core/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/lib-ui/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/lib-ui/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/app-dashboard/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/app-dashboard/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/app-legacy/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/app-legacy/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/app-widget/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/app-widget/tsconfig.spec.json"
+    }, 
+    {
+      "path": "./projects/app-widget/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/app-widget/tsconfig.spec.json"
+    }
+  ]
+}

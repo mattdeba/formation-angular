@@ -1,0 +1,417 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>any-workspace documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="./images/favicon.ico">
+	   <link rel="stylesheet" href="./styles/style.css">
+        <link rel="stylesheet" href="./styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="./" class="navbar-brand">any-workspace documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content readme">
+                   <div class="content-data">
+
+
+<h1>AnyWorkspace</h1>
+<h2>Workspace Overview</h2>
+<!-- LINE_COUNT_PLACEHOLDER_1 -->
+
+<p><strong>Lines of Code:</strong> <code>1618</code><br><strong>Project Size:</strong> Compact utility 🛠️</p>
+<table class="table table-bordered compodoc-table">
+<thead>
+<tr>
+<th>Extension</th>
+<th>Files</th>
+<th align="right">Effective LOC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.ts</code></td>
+<td>48</td>
+<td align="right">709</td>
+</tr>
+<tr>
+<td><code>.html</code></td>
+<td>10</td>
+<td align="right">650</td>
+</tr>
+<tr>
+<td><code>.json</code></td>
+<td>12</td>
+<td align="right">176</td>
+</tr>
+<tr>
+<td><code>.md</code></td>
+<td>2</td>
+<td align="right">80</td>
+</tr>
+<tr>
+<td><code>.scss</code></td>
+<td>7</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>79</strong></td>
+<td align="right"><strong>1618</strong></td>
+</tr>
+</tbody>
+</table>
+<!-- LINE_COUNT_PLACEHOLDER_2 -->
+
+<h1>Extensions VS Code</h1>
+<ul>
+<li>Angular Essentials    - johnpapa.angular-essentials   Version - 20.0.1</li>
+<li>Thunder Client        - rangav.vscode-thunder-client  Version - 2.38.4</li>
+<li>indent-rainbow        - oderwat.indent-rainbow        Version - 8.3.1</li>
+<li>Material Icon Theme   - pkief.material-icon-theme     Version - 5.28.0</li>
+</ul>
+<h1>Utilitaire de développement basé sur NodeJS :</h1>
+<ul>
+<li>clines                - <code>npm i -D clines</code></li>
+<li>@compodoc/compodoc    - <code>ng add @compodoc/compodoc</code></li>
+<li>json-server           - <code>npm i -D json-server</code></li>
+</ul>
+<p>This project was generated using <a href="https://github.com/angular/angular-cli">Angular CLI</a> version 20.3.10.</p>
+<h1>Structure du workspace :</h1>
+<ul>
+<li>Les librairies commence par <code>lib</code>  et possèdent un <code>prefixe unique</code></li>
+<li>Les Application commence par <code>app</code>  et utilisent le prefixe <code>app</code></li>
+</ul>
+<h2>Congigurations :</h2>
+<ul>
+<li><code>angular.json</code>    - Congiguration des projets.</li>
+<li><code>tsconfig.json</code>   - Congiguration des alias d&#39;import.</li>
+</ul>
+<h1>Application et librairies :</h1>
+<ul>
+<li>lib-core      - <code>ng g lib lib-core --prefix=core</code><ul>
+<li>Logique Standardisée  et Bridges Logiques Utilitaires</li>
+</ul>
+</li>
+<li>lib-ui        - <code>ng g lib lib-ui   --prefix=ui</code><ul>
+<li>UI Standardisée et Bridges Graphiques</li>
+</ul>
+</li>
+<li>app-dashboard - <code>ng g app app-dashboard</code></li>
+<li>app-legacy    - <code>ng g app app-legacy --standalone=false</code></li>
+</ul>
+<h1>Travaillar dans un projet :</h1>
+<blockquote>
+<p><code>ng COMMAND OPTIONS  --project=PROJECT_NAME</code></p>
+</blockquote>
+<h1>lib-core structure :</h1>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-less">/
+│
+├── interfaces/         # Pattern, DTO Commun ....
+│
+├── services/           # Utilitaires Techniques
+│
+├── semantics/          # Vocabulaire Applicatif
+│
+├── tokens/             # Option de DI a desitination des services
+│
+└──   </code></pre></div><h1>Choisir un modèle Angular de réactivité :</h1>
+<ul>
+<li>Full Zone JS</li>
+<li>ChangeDetectionStrategy.OnPush.</li>
+<li>ZoneLess - <a href="https://angular.dev/guide/zoneless">https://angular.dev/guide/zoneless</a></li>
+</ul>
+<h2>Observable RXJS</h2>
+<blockquote>
+<p>Implementation de l<code>Observer Pattern</code> solution la relation <code>One to Many</code> 
+<a href="https://refactoring.guru/fr/design-patterns/observer">https://refactoring.guru/fr/design-patterns/observer</a></p>
+</blockquote>
+<p><strong>Sources Observables</strong></p>
+<ul>
+<li><p>Observable</p>
+</li>
+<li><p>Subject           - Publie à un nouvel &quot;observer&quot; la PROCHAINE valeur SUIVANT la souscription</p>
+</li>
+<li><p>BehaviorSubject   - Publie à un nouvel &quot;observer&quot; la NDERNIERE valeurs PRECEDANT la souscription (puis les suivantes)</p>
+</li>
+<li><p>ReplaySubject     - Publie à un nouvel &quot;observer&quot; la N valeurs précedant la souscription (puis les suivantes)</p>
+</li>
+<li><p>AsyncSubject      - Publie à un nouvel &quot;observer&quot; la DERNIERE valeur APRES COMPLETION</p>
+</li>
+</ul>
+<h2>Angular Core Concept</h2>
+<ul>
+<li>NgModule      - Orgnisation ( Component, Directive, Pipe, Service )</li>
+<li>Service       - Logique     ( Technique, Métier )</li>
+<li>Component     - Unité de l&#39;IHM<ul>
+<li>Directive - Augmentation de composants</li>
+<li>Pipe      - Normalisation de regle de presentation</li>
+</ul>
+</li>
+</ul>
+<h2>Angular Core Mechanics</h2>
+<ul>
+<li>Forms</li>
+<li>DI</li>
+<li>Routing</li>
+</ul>
+<h2>Angular Décorateurs et Evolutions Syntaxique</h2>
+<blockquote>
+<p><a href="https://angular.dev/reference/migrations">https://angular.dev/reference/migrations</a></p>
+</blockquote>
+<p><strong>Creation</strong></p>
+<ul>
+<li><code>@NgModule</code></li>
+<li><code>@Injectacle</code></li>
+<li><code>@Component</code> </li>
+<li><code>@Directive</code> </li>
+<li><code>@Pipe</code></li>
+</ul>
+<p><strong>Communication</strong></p>
+<ul>
+<li><p><code>@HostListener</code>       -&gt; migration <code>host annotation</code></p>
+</li>
+<li><p><code>@HostBinding</code>        -&gt; migration <code>host annotation</code></p>
+</li>
+<li><p><code>@Attribute</code>          -&gt; migration <code>host annotation</code></p>
+</li>
+<li><p><code>@ViewChild</code>          -&gt; migration vers signal <code>viewChild()</code></p>
+</li>
+<li><p><code>@ViewChildren</code>       -&gt; migration vers signal <code>viewChildren()</code></p>
+</li>
+<li><p><code>@ContentChild</code>       -&gt; migration vers signal <code>contentChild()</code></p>
+</li>
+<li><p><code>@ContentChildren</code>    -&gt; migration vers signal <code>contentChildren()</code></p>
+</li>
+<li><p><code>@Input</code>              -&gt; migration vers signal <code>input()</code></p>
+</li>
+<li><p><code>@Output</code>             -&gt; migration vers signal <code>output()</code></p>
+</li>
+<li><b>Example :</b><div><pre class="line-numbers"><code class="language-none">                  -&gt; `model()` combine `input()` et  `output()`</code></pre></div></li>
+</ul>
+<p><strong>Injection</strong></p>
+<ul>
+<li><code>@Inject</code>     -&gt; migration vers <code>inject()</code></li>
+<li><code>@Host</code>       -&gt; option <code>inject()</code></li>
+<li><code>@Self</code>       -&gt; option <code>inject()</code></li>
+<li><code>@SkipSelf</code>   -&gt; option <code>inject()</code></li>
+<li><code>@Optional</code>   -&gt; option <code>inject()</code></li>
+</ul>
+<h2>Evolution du Control Flow des templates</h2>
+<blockquote>
+<p><a href="https://angular.dev/reference/migrations">https://angular.dev/reference/migrations</a></p>
+</blockquote>
+<blockquote>
+<p><a href="https://angular.dev/guide/templates/control-flow">https://angular.dev/guide/templates/control-flow</a></p>
+</blockquote>
+<h2>Niveau de codes</h2>
+<blockquote>
+<p>Abstraction : Utile, Connue, Mono Responsabilité</p>
+</blockquote>
+<ol>
+<li>Fonctionnel : Mise en oeuvre d efonctionnalité.</li>
+<li>Abstraction Spécialisée : supportant un code fonctionnel spécifique.</li>
+<li>Abstraction Générique   : supportant le code applicatif.</li>
+<li>Abstraction Agnostique  : supportant le code indépendamment de l&#39;application.</li>
+</ol>
+<h1>DDD in Angular ?</h1>
+<blockquote>
+<p><a href="https://www.angulararchitects.io/blog/all-about-ddd-for-frontend-architectures-with-angular-co/">https://www.angulararchitects.io/blog/all-about-ddd-for-frontend-architectures-with-angular-co/</a></p>
+</blockquote>
+<h2>Directive Composition</h2>
+<blockquote>
+<p><a href="https://angular.dev/guide/directives/directive-composition-api#">https://angular.dev/guide/directives/directive-composition-api#</a></p>
+</blockquote>
+<h2>Development server</h2>
+<p>To start a local development server, run:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">ng serve</code></pre></div><p>Once the server is running, open your browser and navigate to <code>http://localhost:4200/</code>. The application will automatically reload whenever you modify any of the source files.</p>
+<h2>Code scaffolding</h2>
+<p>Angular CLI includes powerful code scaffolding tools. To generate a new component, run:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">ng generate component component-name</code></pre></div><p>For a complete list of available schematics (such as <code>components</code>, <code>directives</code>, or <code>pipes</code>), run:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">ng generate --help</code></pre></div><h2>Building</h2>
+<p>To build the project run:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">ng build</code></pre></div><p>This will compile your project and store the build artifacts in the <code>dist/</code> directory. By default, the production build optimizes your application for performance and speed.</p>
+<h2>Running unit tests</h2>
+<p>To execute unit tests with the <a href="https://karma-runner.github.io">Karma</a> test runner, use the following command:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">ng test</code></pre></div><h2>Running end-to-end tests</h2>
+<p>For end-to-end (e2e) testing, run:</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">ng e2e</code></pre></div><p>Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.</p>
+<h2>Additional Resources</h2>
+<p>For more information on using the Angular CLI, including detailed command references, visit the <a href="https://angular.dev/tools/cli">Angular CLI Overview and Command Reference</a> page.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 0;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'readme';
+            var COMPODOC_CURRENT_PAGE_URL = 'index.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="./js/libs/custom-elements.min.js"></script>
+       <script src="./js/libs/lit-html.js"></script>
+
+       <script src="./js/menu-wc.js" defer></script>
+       <script nomodule src="./js/menu-wc_es5.js" defer></script>
+
+       <script src="./js/libs/bootstrap-native.js"></script>
+
+       <script src="./js/libs/es6-shim.min.js"></script>
+       <script src="./js/libs/EventDispatcher.js"></script>
+       <script src="./js/libs/promise.min.js"></script>
+
+       <script src="./js/compodoc.js"></script>
+
+       <script src="./js/tabs.js"></script>
+       <script src="./js/menu.js"></script>
+       <script src="./js/libs/clipboard.min.js"></script>
+       <script src="./js/libs/prism.js"></script>
+       <script src="./js/sourceCode.js"></script>
+          <script src="./js/search/search.js"></script>
+          <script src="./js/search/lunr.min.js"></script>
+          <script src="./js/search/search-lunr.js"></script>
+          <script src="./js/search/search_index.js"></script>
+       <script src="./js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

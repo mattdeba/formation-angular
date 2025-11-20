@@ -1,0 +1,10 @@
+{
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=827846
+  "recommendations": [
+    "angular.ng-template",
+    "johnpapa.angular-essentials",
+    "rangav.vscode-thunder-client",
+    "oderwat.indent-rainbow",
+    "pkief.material-icon-theme"
+  ]
+}

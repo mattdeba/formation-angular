@@ -1,0 +1,66 @@
+{
+  "name": "any-workspace",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+
+    "clines": "clines ./projects",
+
+    "mock:api":"json-server ./data/db.json --port 5050",
+
+    "lib-core:doc": "compodoc -p ./projects/lib-core/tsconfig.doc.json -s -d documentation/lib-core -o",
+    "prelib-core:build": "compodoc -p ./projects/lib-core/tsconfig.doc.json -d documentation/lib-core",
+    "lib-core:build": "ng build --project=lib-core",
+    "prelib-core:pack":"npm run lib-core:build", 
+    "lib-core:pack":"npm pack ./dist/lib-core --pack-destination ./builds",
+    "lib-core:test": "ng test --project=lib-core",
+
+    "app-dashboard:start": "ng serve --project=app-dashboard",
+    "app-dashboard:build": "ng build --project=app-dashboard",
+    "app-dashboard:watch": "ng build --watch --configuration development --project=app-dashboard",
+    "app-dashboard:test": "ng test --project=app-dashboard --code-coverage"
+
+  },
+  "prettier": {
+    "printWidth": 100,
+    "singleQuote": true,
+    "overrides": [
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/common": "^20.3.0",
+    "@angular/compiler": "^20.3.0",
+    "@angular/core": "^20.3.0",
+    "@angular/elements": "^20.3.12",
+    "@angular/forms": "^20.3.0",
+    "@angular/platform-browser": "^20.3.0",
+    "@angular/router": "^20.3.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.15.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^20.3.10",
+    "@angular/cli": "^20.3.10",
+    "@angular/compiler-cli": "^20.3.0",
+    "@compodoc/compodoc": "^1.1.32",
+    "@types/jasmine": "~5.1.0",
+    "clines": "^2.0.2",
+    "jasmine-core": "~5.9.0",
+    "json-server": "^1.0.0-beta.3",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.1.0",
+    "ng-packagr": "^20.3.0",
+    "typescript": "~5.9.2"
+  }
+}
